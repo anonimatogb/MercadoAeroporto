@@ -1,0 +1,130 @@
+/* ===================================
+   FINALIZAR.CSS - Confirmação de pedido (mobile-first)
+   =================================== */
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 1.2rem;
+}
+
+.confirmacao-container {
+    background-color: var(--cor-branco);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra-hover);
+    padding: 2rem 1.3rem;
+    max-width: 460px;
+    width: 100%;
+    text-align: center;
+    animation: subir 0.4s ease;
+}
+
+.confirmacao-container .icone-sucesso {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    background-color: #e8f8ee;
+    color: #2ecc71;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+}
+
+.confirmacao-container h1 {
+    font-size: 1.25rem;
+    color: var(--cor-texto);
+    margin-bottom: 0.5rem;
+}
+
+.confirmacao-container .pedido-numero {
+    font-size: 0.9rem;
+    color: var(--cor-texto-claro);
+    margin-bottom: 0.3rem;
+}
+
+.confirmacao-container .pedido-numero strong {
+    color: var(--cor-primaria);
+    font-size: 1.05rem;
+}
+
+.confirmacao-container .endereco {
+    font-size: 0.85rem;
+    color: var(--cor-texto-claro);
+    background-color: var(--cor-fundo);
+    border-radius: 8px;
+    padding: 0.7rem 0.9rem;
+    margin: 1rem 0 1.5rem;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.confirmacao-container .btn-voltar {
+    display: block;
+    width: 100%;
+    background-color: var(--cor-primaria);
+    color: var(--cor-branco);
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--raio);
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: background-color var(--transicao), transform var(--transicao);
+}
+
+.confirmacao-container .btn-voltar:hover {
+    background-color: var(--cor-primaria-escura);
+    transform: translateY(-1px);
+}
+
+@keyframes subir {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===================================
+   BREAKPOINTS
+   =================================== */
+
+@media (min-width: 600px) {
+    .confirmacao-container {
+        padding: 3rem 2.5rem;
+    }
+
+    .confirmacao-container .icone-sucesso {
+        width: 72px;
+        height: 72px;
+        font-size: 2rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .confirmacao-container h1 {
+        font-size: 1.5rem;
+    }
+
+    .confirmacao-container .pedido-numero {
+        font-size: 1rem;
+    }
+
+    .confirmacao-container .pedido-numero strong {
+        font-size: 1.15rem;
+    }
+
+    .confirmacao-container .endereco {
+        font-size: 0.9rem;
+    }
+
+    .confirmacao-container .btn-voltar {
+        display: inline-block;
+        width: auto;
+        padding: 0.75rem 2rem;
+    }
+}
