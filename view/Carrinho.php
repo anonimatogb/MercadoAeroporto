@@ -25,6 +25,11 @@ $total = 0;
 
             <h2>Seu carrinho está vazio</h2>
 
+                       <a href="Index.php" class="btn-finalizar">
+                        Voltar
+                    </a>
+              
+          
         <?php else: ?>
 
 
