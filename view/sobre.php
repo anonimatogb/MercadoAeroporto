@@ -70,7 +70,7 @@ foreach ($_SESSION['carrinho'] as $produto) {
         </div>
 
         <section class="sobre-section">
-            <h2><i class="fa-solid fa-heart"></i> Missão, Visão e Valores</h2>
+            <h2>Missão, Visão e Valores</h2>
 
             <div class="valores-grid">
                 <div class="valor-card">
@@ -101,7 +101,7 @@ foreach ($_SESSION['carrinho'] as $produto) {
         </section>
 
         <section class="sobre-section">
-            <h2><i class="fa-solid fa-trophy"></i> Por Que Escolher o Mercado Aeroporto?</h2>
+            <h2>Por Que Escolher o Mercado Aeroporto?</h2>
             <div class="diferenciais">
                 <div class="diferencial-item">
                     <i class="fa-solid fa-clock"></i>
