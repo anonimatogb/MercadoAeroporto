@@ -20,35 +20,68 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login Administrativo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/admin-login.css">
 </head>
 <body>
-    <form method="POST">
 
-    <h2>Área Administrativa</h2>
+    <div class="login-wrapper">
+        <div class="login-card">
 
-    <input
-        type="text"
-        name="usuario"
-        placeholder="Usuário"
-        required
-    >
+            <div class="login-brand">
+                <i class="fa-solid fa-store"></i>
+                <h2>MercadoAeroporto</h2>
+            </div>
 
-    <input
-        type="password"
-        name="senha"
-        placeholder="Senha"
-        required
-    >
+            <p class="login-sub">Acesse o painel administrativo</p>
 
-    <button type="submit">
-        Entrar
-    </button>
+            <?php if (isset($erro)): ?>
+                <div class="alert alert-erro"><?php echo htmlspecialchars($erro); ?></div>
+            <?php endif; ?>
 
-</form>
+            <form method="POST" class="login-form">
+
+                <div class="login-field">
+                    <label for="usuario">Usuário</label>
+                    <input
+                        type="text"
+                        id="usuario"
+                        name="usuario"
+                        placeholder="Digite seu usuário"
+                        required
+                    >
+                </div>
+
+                <div class="login-field">
+                    <label for="senha">Senha</label>
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        placeholder="Digite sua senha"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="login-btn">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    Entrar
+                </button>
+
+            </form>
+
+            <a href="../view/Index.php" class="login-back">
+                <i class="fa-solid fa-arrow-left"></i>
+                Voltar para o site
+            </a>
+
+        </div>
+    </div>
+
 </body>
 </html>

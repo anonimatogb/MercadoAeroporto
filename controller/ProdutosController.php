@@ -20,9 +20,33 @@ class ProdutosController
         $produtosModel = new ProdutosModel($this->pdo);
         return $produtosModel->buscarProdutos($categoria);
     }
-    public function buscarCategorias()
+public function buscarCategorias()
 {
     $produtosModel = new ProdutosModel($this->pdo);
     return $produtosModel->buscarCategorias();
 }
+
+    public function buscarPorId($id)
+    {
+        $produtosModel = new ProdutosModel($this->pdo);
+        return $produtosModel->buscarPorId($id);
+    }
+
+    public function cadastrar($nome, $descricao, $categoria, $preco, $img)
+    {
+        $produtosModel = new ProdutosModel($this->pdo);
+        return $produtosModel->cadastrar($nome, $descricao, $categoria, $preco, $img);
+    }
+
+    public function editar($id, $nome, $descricao, $categoria, $preco, $img)
+    {
+        $produtosModel = new ProdutosModel($this->pdo);
+        return $produtosModel->editar($id, $nome, $descricao, $categoria, $preco, $img);
+    }
+
+    public function excluir($id)
+    {
+        $produtosModel = new ProdutosModel($this->pdo);
+        return $produtosModel->excluir($id);
+    }
 }

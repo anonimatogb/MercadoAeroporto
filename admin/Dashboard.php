@@ -60,11 +60,10 @@ for ($i = 6; $i >= 0; $i--) {
 
         <a href="dashboard.php"><i class="fa-solid fa-house"></i> Dashboard</a>
 
-        <a href="#"><i class="fa-solid fa-box"></i> Produtos</a>
+<a href="produtos.php"><i class="fa-solid fa-box"></i> Produtos</a>
 
-        <a href="#"><i class="fa-solid fa-cart-shopping"></i> Pedidos</a>
+        <a href="pedidos.php"><i class="fa-solid fa-cart-shopping"></i> Pedidos</a>
 
-        <a href="#"><i class="fa-solid fa-chart-column"></i> Relatórios</a>
 
         <a href="logout.php"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
 

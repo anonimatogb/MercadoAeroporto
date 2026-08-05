@@ -104,7 +104,7 @@ return $stmt->execute([
     }
 
 
-    // Vendas por dia (últimos N dias) para o gráfico
+// Vendas por dia (últimos N dias) para o gráfico
     public function vendasPorDia($dias = 7)
     {
         $sql = "SELECT DATE(horario) AS dia,
@@ -119,6 +119,72 @@ return $stmt->execute([
         $stmt->execute();
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+
+    // Lista todas as vendas (compras) registradas
+    public function listarVendas()
+    {
+        $sql = "SELECT v.*, p.nome AS nome_produto
+                FROM vendas v
+                LEFT JOIN produtos p ON p.id = v.produto_id
+                ORDER BY v.horario DESC";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+
+    // Busca uma venda pelo id
+    public function buscarVenda($id)
+    {
+        $sql = "SELECT * FROM vendas WHERE id = ?";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([$id]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+
+    // Cadastra uma compra (venda) manualmente
+    public function cadastrarVenda($produto_id, $nome, $quantidade, $horario, $endereco, $total)
+    {
+        $pedido_id = uniqid();
+
+        $sql = "INSERT INTO vendas
+                (produto_id, pedido_id, nome, quantidade, horario, endereco, total)
+                VALUES (?, ?, ?, ?, ?, ?, ?)";
+
+        $stmt = $this->pdo->prepare($sql);
+
+        return $stmt->execute([$produto_id, $pedido_id, $nome, $quantidade, $horario, $endereco, $total]);
+    }
+
+
+    // Edita uma compra (venda)
+    public function editarVenda($id, $produto_id, $nome, $quantidade, $horario, $endereco, $total)
+    {
+        $sql = "UPDATE vendas
+                SET produto_id = ?, nome = ?, quantidade = ?, horario = ?, endereco = ?, total = ?
+                WHERE id = ?";
+
+        $stmt = $this->pdo->prepare($sql);
+
+        return $stmt->execute([$produto_id, $nome, $quantidade, $horario, $endereco, $total, $id]);
+    }
+
+
+    // Exclui uma compra (venda)
+    public function excluirVenda($id)
+    {
+        $sql = "DELETE FROM vendas WHERE id = ?";
+
+        $stmt = $this->pdo->prepare($sql);
+
+        return $stmt->execute([$id]);
     }
 
 }

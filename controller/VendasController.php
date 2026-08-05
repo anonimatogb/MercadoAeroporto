@@ -40,7 +40,7 @@ return $pedido_id;
     }
 
 
-    public function dadosDashboard()
+public function dadosDashboard()
     {
         $vendasModel = new VendasModel($this->pdo);
 
@@ -52,6 +52,41 @@ return $pedido_id;
             'maisVendidos'    => $vendasModel->produtosMaisVendidos(5),
             'vendasPorDia'    => $vendasModel->vendasPorDia(7),
         ];
+    }
+
+
+    public function listarVendas()
+    {
+        $vendasModel = new VendasModel($this->pdo);
+        return $vendasModel->listarVendas();
+    }
+
+
+    public function buscarVenda($id)
+    {
+        $vendasModel = new VendasModel($this->pdo);
+        return $vendasModel->buscarVenda($id);
+    }
+
+
+    public function cadastrarVenda($produto_id, $nome, $quantidade, $horario, $endereco, $total)
+    {
+        $vendasModel = new VendasModel($this->pdo);
+        return $vendasModel->cadastrarVenda($produto_id, $nome, $quantidade, $horario, $endereco, $total);
+    }
+
+
+    public function editarVenda($id, $produto_id, $nome, $quantidade, $horario, $endereco, $total)
+    {
+        $vendasModel = new VendasModel($this->pdo);
+        return $vendasModel->editarVenda($id, $produto_id, $nome, $quantidade, $horario, $endereco, $total);
+    }
+
+
+    public function excluirVenda($id)
+    {
+        $vendasModel = new VendasModel($this->pdo);
+        return $vendasModel->excluirVenda($id);
     }
 
 
