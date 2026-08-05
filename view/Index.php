@@ -50,6 +50,14 @@ foreach ($_SESSION['carrinho'] as $produto) {
             <?php endif; ?>
         </a>
     </nav>
+    
+<div class="pesquisa">
+    <input
+        type="text"
+        id="pesquisaProduto"
+        placeholder="Pesquisar produto..."
+    >
+</div>
 
 <h2>Produtos</h2>
 <form method="GET" class="filtro">
@@ -131,7 +139,35 @@ foreach ($_SESSION['carrinho'] as $produto) {
     <?php endforeach; ?>
 
 </div>
+<footer>
+    © Mercado Aeroporto
 
+    <a href="../admin/login.php">
+        <i class="fa-solid fa-lock"></i>
+    </a>
+
+</footer>
 </body>
 
 </html>
+<script>
+const pesquisa = document.getElementById("pesquisaProduto");
+
+pesquisa.addEventListener("keyup", function () {
+
+    let texto = this.value.toLowerCase();
+
+    document.querySelectorAll(".card-produto").forEach(function(produto){
+
+        let nome = produto.innerText.toLowerCase();
+
+        if(nome.includes(texto)){
+            produto.style.display = "";
+        }else{
+            produto.style.display = "none";
+        }
+
+    });
+
+});
+</script>

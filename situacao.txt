@@ -1,0 +1,38 @@
+Demanda 15 - Mercado
+
+Contexto
+
+Uma organização procura uma software house para desenvolver um sistema de mercado que substitua planilhas e controles manuais.
+
+Problema
+
+Os dados são registrados manualmente, dificultando consultas, organização e emissão de informações.
+
+Módulos obrigatórios
+
+ Produtos
+ Fornecedores
+ Compras
+ Dashboard
+
+Requisitos Funcionais
+
+ RF01 - Cadastrar, editar, excluir e listar produtos.
+ RF02 - Cadastrar, editar, excluir e listar fornecedores.
+ RF03 - Cadastrar, editar, excluir e listar compras.
+ RF04 - Dashboard com totais, gráficos simples ou indicadores.
+ RF05 - Pesquisa por palavra-chave.
+
+Regras de Negócio
+
+ Não permitir campos obrigatórios vazios.
+ Utilizar chave primária e estrangeira quando necessário.
+ Interface organizada e responsiva.
+ Seguir arquitetura MVC.
+
+Entregáveis
+
+ Banco de dados (.sql)
+ Projeto PHP MVC
+ README
+ Apresentação funcional

@@ -19,7 +19,7 @@ class VendasModel
 
     $stmt = $this->pdo->prepare($sql);
 
-    return $stmt->execute([
+return $stmt->execute([
         $produto['id'],
         $pedido_id,
         $produto['nome'],
@@ -29,5 +29,96 @@ class VendasModel
         $produto['preco'] * $produto['quantidade']
     ]);
 }
+
+
+    // Total de itens vendidos (soma das quantidades)
+    public function totalItensVendidos()
+    {
+        $sql = "SELECT COALESCE(SUM(quantidade), 0) AS total
+                FROM vendas";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute();
+
+        return (int) $stmt->fetch(PDO::FETCH_ASSOC)['total'];
+    }
+
+
+    // Total de pedidos (pedido_id distintos)
+    public function totalPedidos()
+    {
+        $sql = "SELECT COUNT(DISTINCT pedido_id) AS total
+                FROM vendas";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute();
+
+        return (int) $stmt->fetch(PDO::FETCH_ASSOC)['total'];
+    }
+
+
+    // Faturamento total
+    public function faturamentoTotal()
+    {
+        $sql = "SELECT COALESCE(SUM(total), 0) AS total
+                FROM vendas";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute();
+
+        return (float) $stmt->fetch(PDO::FETCH_ASSOC)['total'];
+    }
+
+
+    // Últimos 10 pedidos
+    public function ultimosPedidos($limite = 10)
+    {
+        $sql = "SELECT pedido_id, nome, quantidade, horario, endereco, total
+                FROM vendas
+                ORDER BY horario DESC
+                LIMIT :limite";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindValue(':limite', (int) $limite, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+
+    // Produtos mais vendidos
+    public function produtosMaisVendidos($limite = 5)
+    {
+        $sql = "SELECT produto_id, nome, SUM(quantidade) AS total_vendido,
+                       SUM(total) AS faturamento
+                FROM vendas
+                GROUP BY produto_id, nome
+                ORDER BY total_vendido DESC
+                LIMIT :limite";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindValue(':limite', (int) $limite, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+
+    // Vendas por dia (últimos N dias) para o gráfico
+    public function vendasPorDia($dias = 7)
+    {
+        $sql = "SELECT DATE(horario) AS dia,
+                       COALESCE(SUM(total), 0) AS total
+                FROM vendas
+                WHERE horario >= DATE_SUB(CURDATE(), INTERVAL :dias DAY)
+                GROUP BY DATE(horario)
+                ORDER BY dia ASC";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->bindValue(':dias', (int) $dias, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 
 }

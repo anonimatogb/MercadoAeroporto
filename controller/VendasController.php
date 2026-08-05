@@ -35,8 +35,23 @@ class VendasController
         }
 
 
-        return $pedido_id;
+return $pedido_id;
 
+    }
+
+
+    public function dadosDashboard()
+    {
+        $vendasModel = new VendasModel($this->pdo);
+
+        return [
+            'totalItens'      => $vendasModel->totalItensVendidos(),
+            'totalPedidos'    => $vendasModel->totalPedidos(),
+            'faturamento'     => $vendasModel->faturamentoTotal(),
+            'ultimosPedidos'  => $vendasModel->ultimosPedidos(10),
+            'maisVendidos'    => $vendasModel->produtosMaisVendidos(5),
+            'vendasPorDia'    => $vendasModel->vendasPorDia(7),
+        ];
     }
 
 
