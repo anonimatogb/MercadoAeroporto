@@ -25,26 +25,19 @@ public function listarProdutos()
 
     public function buscarProdutos($categoria = null)
     {
+        $sql = "SELECT p.*, f.nome AS fornecedor_nome
+                FROM produtos p
+                LEFT JOIN fornecedores f ON f.id = p.fornecedor_id";
+
+        $params = [];
+
         if ($categoria) {
-
-            $sql = "SELECT p.*, f.nome AS fornecedor_nome
-                    FROM produtos p
-                    LEFT JOIN fornecedores f ON f.id = p.fornecedor_id
-                    WHERE p.categoria = ?";
-
-            $stmt = $this->pdo->prepare($sql);
-            $stmt->execute([$categoria]);
-
-        } else {
-
-            $sql = "SELECT p.*, f.nome AS fornecedor_nome
-                    FROM produtos p
-                    LEFT JOIN fornecedores f ON f.id = p.fornecedor_id";
-
-            $stmt = $this->pdo->prepare($sql);
-            $stmt->execute();
-
+            $sql .= " WHERE p.categoria = ?";
+            $params[] = $categoria;
         }
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($params);
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }

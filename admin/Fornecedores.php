@@ -85,7 +85,7 @@ if ($termoBusca !== '') {
 <div class="container">
 
     <aside>
-        <h2>MercadoAeroporto</h2>
+        <h2>Mercado Aeroporto</h2>
         <a href="dashboard.php"><i class="fa-solid fa-house"></i> Dashboard</a>
         <a href="produtos.php"><i class="fa-solid fa-box"></i> Produtos</a>
         <a href="fornecedores.php" class="ativo"><i class="fa-solid fa-truck-field"></i> Fornecedores</a>

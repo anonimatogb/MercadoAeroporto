@@ -28,8 +28,7 @@ $total = 0;
                        <a href="Index.php" class="btn-finalizar">
                         Voltar
                     </a>
-              
-          
+
         <?php else: ?>
 
 
