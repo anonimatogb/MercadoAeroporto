@@ -32,16 +32,16 @@ public function buscarCategorias()
         return $produtosModel->buscarPorId($id);
     }
 
-    public function cadastrar($nome, $descricao, $categoria, $preco, $img)
+    public function cadastrar($nome, $descricao, $categoria, $preco, $img, $fornecedor_id)
     {
         $produtosModel = new ProdutosModel($this->pdo);
-        return $produtosModel->cadastrar($nome, $descricao, $categoria, $preco, $img);
+        return $produtosModel->cadastrar($nome, $descricao, $categoria, $preco, $img, $fornecedor_id);
     }
 
-    public function editar($id, $nome, $descricao, $categoria, $preco, $img)
+    public function editar($id, $nome, $descricao, $categoria, $preco, $img, $fornecedor_id)
     {
         $produtosModel = new ProdutosModel($this->pdo);
-        return $produtosModel->editar($id, $nome, $descricao, $categoria, $preco, $img);
+        return $produtosModel->editar($id, $nome, $descricao, $categoria, $preco, $img, $fornecedor_id);
     }
 
     public function excluir($id)

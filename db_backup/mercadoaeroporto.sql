@@ -30,8 +30,9 @@ SET time_zone = "+00:00";
 CREATE TABLE `fornecedores` (
   `id` int(11) NOT NULL,
   `nome` varchar(255) NOT NULL,
-  `telefone` int(11) NOT NULL,
-  `cpf` int(11) NOT NULL
+  `telefone` varchar(20) NOT NULL,
+  `cnpj` varchar(20) NOT NULL,
+  `email` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- --------------------------------------------------------
@@ -45,8 +46,9 @@ CREATE TABLE `produtos` (
   `nome` varchar(255) NOT NULL,
   `descricao` varchar(255) NOT NULL,
   `categoria` varchar(255) NOT NULL,
-  `preco` int(11) NOT NULL,
-  `img` varchar(255) NOT NULL
+  `preco` decimal(10,2) NOT NULL,
+  `img` text NOT NULL,
+  `fornecedor_id` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 -- --------------------------------------------------------
@@ -80,7 +82,8 @@ ALTER TABLE `fornecedores`
 -- Índices de tabela `produtos`
 --
 ALTER TABLE `produtos`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `fk_fornecedor_produtos` (`fornecedor_id`);
 
 --
 -- Índices de tabela `vendas`
@@ -114,6 +117,12 @@ ALTER TABLE `vendas`
 --
 -- Restrições para tabelas despejadas
 --
+
+--
+-- Restrições para tabelas `produtos`
+--
+ALTER TABLE `produtos`
+  ADD CONSTRAINT `fk_fornecedor_produtos` FOREIGN KEY (`fornecedor_id`) REFERENCES `fornecedores` (`id`);
 
 --
 -- Restrições para tabelas `vendas`

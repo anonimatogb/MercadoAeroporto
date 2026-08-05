@@ -9,8 +9,10 @@ if (!isset($_SESSION['admin']) || $_SESSION['admin'] !== true) {
 
 require_once '../db/Database.php';
 require_once '../controller/ProdutosController.php';
+require_once '../controller/FornecedoresController.php';
 
 $produtosController = new ProdutosController($pdo);
+$fornecedoresController = new FornecedoresController($pdo);
 
 $mensagem = '';
 $erro = '';
@@ -21,30 +23,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $acao = $_POST['acao'] ?? '';
 
     if ($acao === 'cadastrar') {
-        $nome      = trim($_POST['nome'] ?? '');
-        $descricao = trim($_POST['descricao'] ?? '');
-        $categoria = trim($_POST['categoria'] ?? '');
-        $preco     = (float) ($_POST['preco'] ?? 0);
-        $img       = trim($_POST['img'] ?? '');
+        $nome         = trim($_POST['nome'] ?? '');
+        $descricao    = trim($_POST['descricao'] ?? '');
+        $categoria    = trim($_POST['categoria'] ?? '');
+        $preco        = (float) ($_POST['preco'] ?? 0);
+        $img          = trim($_POST['img'] ?? '');
+        $fornecedorId = (int) ($_POST['fornecedor_id'] ?? 0);
 
-        if ($nome !== '' && $preco > 0) {
-            $produtosController->cadastrar($nome, $descricao, $categoria, $preco, $img);
+        if ($nome !== '' && $preco > 0 && $fornecedorId > 0) {
+            $produtosController->cadastrar($nome, $descricao, $categoria, $preco, $img, $fornecedorId);
             $mensagem = 'Produto cadastrado com sucesso!';
         } else {
-            $erro = 'Preencha os campos obrigatórios (nome e preço).';
+            $erro = 'Preencha os campos obrigatórios (nome, preço e fornecedor).';
         }
     }
 
     if ($acao === 'editar') {
-        $id        = (int) ($_POST['id'] ?? 0);
-        $nome      = trim($_POST['nome'] ?? '');
-        $descricao = trim($_POST['descricao'] ?? '');
-        $categoria = trim($_POST['categoria'] ?? '');
-        $preco     = (float) ($_POST['preco'] ?? 0);
-        $img       = trim($_POST['img'] ?? '');
+        $id           = (int) ($_POST['id'] ?? 0);
+        $nome         = trim($_POST['nome'] ?? '');
+        $descricao    = trim($_POST['descricao'] ?? '');
+        $categoria    = trim($_POST['categoria'] ?? '');
+        $preco        = (float) ($_POST['preco'] ?? 0);
+        $img          = trim($_POST['img'] ?? '');
+        $fornecedorId = (int) ($_POST['fornecedor_id'] ?? 0);
 
-        if ($id > 0 && $nome !== '' && $preco > 0) {
-            $produtosController->editar($id, $nome, $descricao, $categoria, $preco, $img);
+        if ($id > 0 && $nome !== '' && $preco > 0 && $fornecedorId > 0) {
+            $produtosController->editar($id, $nome, $descricao, $categoria, $preco, $img, $fornecedorId);
             $mensagem = 'Produto atualizado com sucesso!';
         } else {
             $erro = 'Dados inválidos para edição.';
@@ -65,6 +69,7 @@ if (isset($_GET['editar']) && is_numeric($_GET['editar'])) {
 }
 
 $produtos = $produtosController->listarProdutos();
+$fornecedores = $fornecedoresController->listarFornecedores();
 ?>
 
 <!DOCTYPE html>
@@ -83,7 +88,8 @@ $produtos = $produtosController->listarProdutos();
     <aside>
         <h2>MercadoAeroporto</h2>
         <a href="dashboard.php"><i class="fa-solid fa-house"></i> Dashboard</a>
-        <a href="produtos.php" class="ativo"><i class="fa-solid fa-box"></i> Produtos</a>
+<a href="produtos.php" class="ativo"><i class="fa-solid fa-box"></i> Produtos</a>
+        <a href="fornecedores.php"><i class="fa-solid fa-truck-field"></i> Fornecedores</a>
         <a href="pedidos.php"><i class="fa-solid fa-cart-shopping"></i> Pedidos</a>
         <a href="logout.php"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
     </aside>
@@ -132,6 +138,19 @@ $produtos = $produtosController->listarProdutos();
                         <input type="text" name="img" value="<?php echo $produtoEdicao ? htmlspecialchars($produtoEdicao['img']) : ''; ?>" placeholder="https://...">
                     </div>
 
+                    <div class="form-group">
+                        <label>Fornecedor *</label>
+                        <select name="fornecedor_id" required>
+                            <option value="">Selecione um fornecedor...</option>
+                            <?php foreach ($fornecedores as $fornecedor): ?>
+                                <option value="<?php echo $fornecedor['id']; ?>"
+                                    <?php echo ($produtoEdicao && (int) $produtoEdicao['fornecedor_id'] === (int) $fornecedor['id']) ? 'selected' : ''; ?>>
+                                    <?php echo htmlspecialchars($fornecedor['nome']); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+
                     <div class="form-group full">
                         <label>Descrição</label>
                         <textarea name="descricao" rows="2"><?php echo $produtoEdicao ? htmlspecialchars($produtoEdicao['descricao']) : ''; ?></textarea>
@@ -157,11 +176,12 @@ $produtos = $produtosController->listarProdutos();
         <div class="tabela-wrapper">
             <table>
                 <thead>
-                    <tr>
+<tr>
                         <th>ID</th>
                         <th>Imagem</th>
                         <th>Nome</th>
                         <th>Categoria</th>
+                        <th>Fornecedor</th>
                         <th>Preço</th>
                         <th>Ações</th>
                     </tr>
@@ -179,7 +199,8 @@ $produtos = $produtosController->listarProdutos();
                                     <br>
                                     <small><?php echo htmlspecialchars($produto['descricao']); ?></small>
                                 </td>
-                                <td><?php echo htmlspecialchars($produto['categoria']); ?></td>
+<td><?php echo htmlspecialchars($produto['categoria']); ?></td>
+                                <td><?php echo htmlspecialchars($produto['fornecedor_nome'] ?? ''); ?></td>
                                 <td>R$ <?php echo number_format($produto['preco'], 2, ',', '.'); ?></td>
                                 <td class="acoes">
                                     <a href="produtos.php?editar=<?php echo $produto['id']; ?>" class="btn btn-editar" title="Editar">
@@ -193,7 +214,7 @@ $produtos = $produtosController->listarProdutos();
                             </tr>
                         <?php endforeach; ?>
                     <?php else: ?>
-                        <tr><td colspan="6">Nenhum produto cadastrado.</td></tr>
+<tr><td colspan="7">Nenhum produto cadastrado.</td></tr>
                     <?php endif; ?>
                 </tbody>
             </table>

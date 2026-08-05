@@ -96,6 +96,7 @@ $produtos = $produtosController->listarProdutos();
         <h2>MercadoAeroporto</h2>
         <a href="dashboard.php"><i class="fa-solid fa-house"></i> Dashboard</a>
         <a href="produtos.php"><i class="fa-solid fa-box"></i> Produtos</a>
+<a href="fornecedores.php"><i class="fa-solid fa-truck-field"></i> Fornecedores</a>
         <a href="pedidos.php" class="ativo"><i class="fa-solid fa-cart-shopping"></i> Pedidos</a>
         <a href="logout.php"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
     </aside>
@@ -212,6 +213,14 @@ $produtos = $produtosController->listarProdutos();
                 </tbody>
             </table>
         </div>
+        
+        <a href="backup_vendas.php" class="btn-backup">
+
+<i class="fa-solid fa-download"></i>
+
+Backup das vendas
+
+</a>
     </main>
 </div>
 </body>

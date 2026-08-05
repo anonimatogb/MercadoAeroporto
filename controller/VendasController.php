@@ -48,9 +48,8 @@ public function dadosDashboard()
             'totalItens'      => $vendasModel->totalItensVendidos(),
             'totalPedidos'    => $vendasModel->totalPedidos(),
             'faturamento'     => $vendasModel->faturamentoTotal(),
-            'ultimosPedidos'  => $vendasModel->ultimosPedidos(10),
+'ultimosPedidos'  => $vendasModel->ultimosPedidos(10),
             'maisVendidos'    => $vendasModel->produtosMaisVendidos(5),
-            'vendasPorDia'    => $vendasModel->vendasPorDia(7),
         ];
     }
 

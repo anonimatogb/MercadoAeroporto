@@ -16,7 +16,8 @@ Projeto web de um **mercado aeroportuário** desenvolvido em **PHP (MVC)** com *
 MercadoAeroporto/
 ├── controller/
 │   ├── ProdutosController.php   # Controlador de produtos
-│   └── VendasController.php     # Controlador de vendas
+│   ├── VendasController.php     # Controlador de vendas
+│   └── FornecedoresController.php # Controlador de fornecedores
 ├── css/
 │   ├── global.css               # Estilos globais (navbar, cores, base)
 │   ├── index.css                # Página inicial (vitrine de produtos)
@@ -34,7 +35,8 @@ MercadoAeroporto/
 │   └── Remover_Produto.php      # Remove item do carrinho
 ├── model/
 │   ├── ProdutosModel.php        # Modelo de produtos
-│   └── VendasModel.php          # Modelo de vendas
+│   ├── VendasModel.php          # Modelo de vendas
+│   └── FornecedoresModel.php    # Modelo de fornecedores
 ├── view/
 │   ├── Index.php                # Página inicial — vitrine de produtos
 │   ├── Carrinho.php             # Carrinho de compras

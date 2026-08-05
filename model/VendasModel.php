@@ -35,7 +35,7 @@ return $stmt->execute([
     public function totalItensVendidos()
     {
         $sql = "SELECT COALESCE(SUM(quantidade), 0) AS total
-                FROM vendas";
+                FROM vendas WHERE DATE(horario) = CURDATE()";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute();
@@ -48,7 +48,7 @@ return $stmt->execute([
     public function totalPedidos()
     {
         $sql = "SELECT COUNT(DISTINCT pedido_id) AS total
-                FROM vendas";
+                FROM vendas WHERE DATE(horario) = CURDATE()";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute();
@@ -60,8 +60,8 @@ return $stmt->execute([
     // Faturamento total
     public function faturamentoTotal()
     {
-        $sql = "SELECT COALESCE(SUM(total), 0) AS total
-                FROM vendas";
+        $sql = "SELECT COALESCE(SUM(total), 0) AS total 
+                FROM vendas WHERE DATE(horario) = CURDATE()";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute();
@@ -74,9 +74,9 @@ return $stmt->execute([
     public function ultimosPedidos($limite = 10)
     {
         $sql = "SELECT pedido_id, nome, quantidade, horario, endereco, total
-                FROM vendas
+                FROM vendas WHERE DATE(horario) <= CURDATE()
                 ORDER BY horario DESC
-                LIMIT :limite";
+                LIMIT :limite ";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->bindValue(':limite', (int) $limite, PDO::PARAM_INT);
@@ -91,7 +91,7 @@ return $stmt->execute([
     {
         $sql = "SELECT produto_id, nome, SUM(quantidade) AS total_vendido,
                        SUM(total) AS faturamento
-                FROM vendas
+                FROM vendas WHERE DATE(horario) = CURDATE()
                 GROUP BY produto_id, nome
                 ORDER BY total_vendido DESC
                 LIMIT :limite";
@@ -104,25 +104,7 @@ return $stmt->execute([
     }
 
 
-// Vendas por dia (últimos N dias) para o gráfico
-    public function vendasPorDia($dias = 7)
-    {
-        $sql = "SELECT DATE(horario) AS dia,
-                       COALESCE(SUM(total), 0) AS total
-                FROM vendas
-                WHERE horario >= DATE_SUB(CURDATE(), INTERVAL :dias DAY)
-                GROUP BY DATE(horario)
-                ORDER BY dia ASC";
-
-        $stmt = $this->pdo->prepare($sql);
-        $stmt->bindValue(':dias', (int) $dias, PDO::PARAM_INT);
-        $stmt->execute();
-
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }
-
-
-    // Lista todas as vendas (compras) registradas
+// Lista todas as vendas (compras) registradas
     public function listarVendas()
     {
         $sql = "SELECT v.*, p.nome AS nome_produto

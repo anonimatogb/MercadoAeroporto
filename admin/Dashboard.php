@@ -12,25 +12,6 @@ require_once '../controller/VendasController.php';
 
 $vendasController = new VendasController($pdo);
 $dados = $vendasController->dadosDashboard();
-
-// Monta os dados do gráfico (últimos 7 dias)
-$vendasPorDia = $dados['vendasPorDia'];
-$dias = [];
-$totais = [];
-
-for ($i = 6; $i >= 0; $i--) {
-    $data = date('Y-m-d', strtotime("-$i days"));
-    $dias[] = date('d/m', strtotime($data));
-
-    $totalDia = 0;
-    foreach ($vendasPorDia as $venda) {
-        if ($venda['dia'] == $data) {
-            $totalDia = (float) $venda['total'];
-            break;
-        }
-    }
-    $totais[] = $totalDia;
-}
 ?>
 
 <!DOCTYPE html>
@@ -46,8 +27,6 @@ for ($i = 6; $i >= 0; $i--) {
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 </head>
 
 <body>
@@ -56,11 +35,13 @@ for ($i = 6; $i >= 0; $i--) {
 
     <aside>
 
-        <h2>MercadoAeroporto</h2>
+        <h2>Mercado Aeroporto</h2>
 
         <a href="dashboard.php"><i class="fa-solid fa-house"></i> Dashboard</a>
 
 <a href="produtos.php"><i class="fa-solid fa-box"></i> Produtos</a>
+
+        <a href="fornecedores.php"><i class="fa-solid fa-truck-field"></i> Fornecedores</a>
 
         <a href="pedidos.php"><i class="fa-solid fa-cart-shopping"></i> Pedidos</a>
 
@@ -93,12 +74,7 @@ for ($i = 6; $i >= 0; $i--) {
                 <p>Faturamento</p>
             </div>
 
-        </div>
-
-        <div class="grafico">
-            <h2>Gráfico de vendas (últimos 7 dias)</h2>
-            <canvas id="graficoVendas"></canvas>
-        </div>
+</div>
 
         <div class="flex">
             <div class="pedidos">
@@ -132,7 +108,7 @@ for ($i = 6; $i >= 0; $i--) {
             </div>
 
             <div class="mais-vendidos">
-                <h2>Produtos mais vendidos</h2>
+                <h2>Produtos mais vendidos hoje</h2>
                 <table>
                     <thead>
                         <tr>
@@ -161,35 +137,6 @@ for ($i = 6; $i >= 0; $i--) {
     </main>
 
 </div>
-
-<script>
-    const dias = <?php echo json_encode($dias); ?>;
-    const totais = <?php echo json_encode($totais); ?>;
-
-    new Chart(document.getElementById('graficoVendas'), {
-        type: 'line',
-        data: {
-            labels: dias,
-            datasets: [{
-                label: 'Vendas (R$)',
-                data: totais,
-                borderColor: '#2e7d32',
-                backgroundColor: 'rgba(46, 125, 50, 0.15)',
-                fill: true,
-                tension: 0.4
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-                y: {
-                    beginAtZero: true
-                }
-            }
-        }
-    });
-</script>
 
 </body>
 

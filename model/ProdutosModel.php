@@ -10,9 +10,11 @@ class ProdutosModel
     }
 
 
-    public function listarProdutos()
+public function listarProdutos()
     {
-        $sql = "SELECT * FROM produtos";
+        $sql = "SELECT p.*, f.nome AS fornecedor_nome
+                FROM produtos p
+                LEFT JOIN fornecedores f ON f.id = p.fornecedor_id";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute();
@@ -25,14 +27,19 @@ class ProdutosModel
     {
         if ($categoria) {
 
-            $sql = "SELECT * FROM produtos WHERE categoria = ?";
+            $sql = "SELECT p.*, f.nome AS fornecedor_nome
+                    FROM produtos p
+                    LEFT JOIN fornecedores f ON f.id = p.fornecedor_id
+                    WHERE p.categoria = ?";
 
             $stmt = $this->pdo->prepare($sql);
             $stmt->execute([$categoria]);
 
         } else {
 
-            $sql = "SELECT * FROM produtos";
+            $sql = "SELECT p.*, f.nome AS fornecedor_nome
+                    FROM produtos p
+                    LEFT JOIN fornecedores f ON f.id = p.fornecedor_id";
 
             $stmt = $this->pdo->prepare($sql);
             $stmt->execute();
@@ -56,9 +63,12 @@ public function buscarCategorias()
     }
 
 
-    public function buscarPorId($id)
+public function buscarPorId($id)
     {
-        $sql = "SELECT * FROM produtos WHERE id = ?";
+        $sql = "SELECT p.*, f.nome AS fornecedor_nome
+                FROM produtos p
+                LEFT JOIN fornecedores f ON f.id = p.fornecedor_id
+                WHERE p.id = ?";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([$id]);
@@ -67,26 +77,26 @@ public function buscarCategorias()
     }
 
 
-    public function cadastrar($nome, $descricao, $categoria, $preco, $img)
+    public function cadastrar($nome, $descricao, $categoria, $preco, $img, $fornecedor_id)
     {
-        $sql = "INSERT INTO produtos (nome, descricao, categoria, preco, img)
-                VALUES (?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO produtos (nome, descricao, categoria, preco, img, fornecedor_id)
+                VALUES (?, ?, ?, ?, ?, ?)";
 
         $stmt = $this->pdo->prepare($sql);
 
-        return $stmt->execute([$nome, $descricao, $categoria, $preco, $img]);
+        return $stmt->execute([$nome, $descricao, $categoria, $preco, $img, $fornecedor_id]);
     }
 
 
-    public function editar($id, $nome, $descricao, $categoria, $preco, $img)
+    public function editar($id, $nome, $descricao, $categoria, $preco, $img, $fornecedor_id)
     {
         $sql = "UPDATE produtos
-                SET nome = ?, descricao = ?, categoria = ?, preco = ?, img = ?
+                SET nome = ?, descricao = ?, categoria = ?, preco = ?, img = ?, fornecedor_id = ?
                 WHERE id = ?";
 
         $stmt = $this->pdo->prepare($sql);
 
-        return $stmt->execute([$nome, $descricao, $categoria, $preco, $img, $id]);
+        return $stmt->execute([$nome, $descricao, $categoria, $preco, $img, $fornecedor_id, $id]);
     }
 
 

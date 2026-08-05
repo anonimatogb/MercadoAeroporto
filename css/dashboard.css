@@ -112,26 +112,6 @@ main h1 {
     margin-top: 4px;
 }
 
-/* ===== Gráfico ===== */
-.grafico {
-    background: #fff;
-    border-radius: 12px;
-    padding: 24px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    margin-bottom: 30px;
-}
-
-.grafico h2 {
-    color: #14532d;
-    margin-bottom: 16px;
-    font-size: 20px;
-}
-
-.grafico canvas {
-    width: 100% !important;
-    height: 300px !important;
-}
-
 /* ===== Tabelas ===== */
 .flex {
     display: grid;
