@@ -49,4 +49,10 @@ public function buscarCategorias()
         $produtosModel = new ProdutosModel($this->pdo);
         return $produtosModel->excluir($id);
     }
+
+    public function buscarPorTermo($termo)
+    {
+        $produtosModel = new ProdutosModel($this->pdo);
+        return $produtosModel->buscarPorTermo($termo);
+    }
 }

@@ -70,6 +70,14 @@ if (isset($_GET['editar']) && is_numeric($_GET['editar'])) {
 
 $produtos = $produtosController->listarProdutos();
 $fornecedores = $fornecedoresController->listarFornecedores();
+
+// Listagem (com busca por palavra-chave)
+$termoBusca = trim($_GET['busca'] ?? '');
+if ($termoBusca !== '') {
+    $produtos = $produtosController->buscarPorTermo($termoBusca);
+} else {
+    $produtos = $produtosController->listarProdutos();
+}
 ?>
 
 <!DOCTYPE html>
@@ -86,7 +94,7 @@ $fornecedores = $fornecedoresController->listarFornecedores();
 <div class="container">
 
     <aside>
-        <h2>MercadoAeroporto</h2>
+        <h2>Mercado Aeroporto</h2>
         <a href="dashboard.php"><i class="fa-solid fa-house"></i> Dashboard</a>
 <a href="produtos.php" class="ativo"><i class="fa-solid fa-box"></i> Produtos</a>
         <a href="fornecedores.php"><i class="fa-solid fa-truck-field"></i> Fornecedores</a>
@@ -171,7 +179,19 @@ $fornecedores = $fornecedoresController->listarFornecedores();
                 </div>
             </form>
         </div>
-
+<div class="busca-wrapper">
+            <form method="GET" action="pedidos.php">
+                <input type="text" name="busca" value="<?php echo htmlspecialchars($termoBusca); ?>" placeholder="Pesquisar por nome do produto ou descrição...">
+                <button type="submit" class="btn btn-buscar">
+                    <i class="fa-solid fa-magnifying-glass"></i> Buscar
+                </button>
+                <?php if ($termoBusca !== ''): ?>
+                    <a href="pedidos.php" class="btn btn-cancelar">
+                        <i class="fa-solid fa-xmark"></i> Limpar
+                    </a>
+                <?php endif; ?>
+            </form>
+        </div>
         <!-- Lista de produtos -->
         <div class="tabela-wrapper">
             <table>

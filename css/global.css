@@ -27,6 +27,9 @@ html {
 }
 
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     font-family: 'Segoe UI', Roboto, Arial, sans-serif;
     background-color: var(--cor-fundo);
     color: var(--cor-texto);
@@ -161,5 +164,51 @@ nav a.carrinho:hover {
 
     body {
         font-size: 16px;
+    }
+}
+
+/* ===================================
+   FOOTER (mobile-first)
+   =================================== */
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem 1rem;
+    margin-top: auto;
+    background-color: #f7f7f9;
+    color: var(--cor-texto-claro);
+    padding: 1.2rem 1.5rem;
+    font-size: 0.82rem;
+    text-align: center;
+}
+
+/* Cadeado discreto, quase invisível */
+footer a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: #c9c9cd;
+    font-size: 0.7rem;
+    opacity: 0.5;
+    transition: opacity var(--transicao), color var(--transicao);
+}
+
+footer a:hover {
+    opacity: 1;
+    color: var(--cor-primaria);
+    background-color: rgba(255, 107, 53, 0.08);
+}
+
+/* Telas médias (tablet) */
+@media (min-width: 600px) {
+    footer {
+        padding: 1.3rem 2rem;
+        font-size: 0.85rem;
     }
 }

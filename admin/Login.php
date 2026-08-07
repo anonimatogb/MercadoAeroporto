@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
 
             <div class="login-brand">
                 <i class="fa-solid fa-store"></i>
-                <h2>MercadoAeroporto</h2>
+                <h2>Mercado Aeroporto</h2>
             </div>
 
             <p class="login-sub">Acesse o painel administrativo</p>

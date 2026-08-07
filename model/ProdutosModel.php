@@ -25,14 +25,14 @@ public function listarProdutos()
 
     public function buscarProdutos($categoria = null)
     {
-        $sql = "SELECT p.*, f.nome AS fornecedor_nome
-                FROM produtos p
-                LEFT JOIN fornecedores f ON f.id = p.fornecedor_id";
+        $sql = "SELECT produtos.*, fornecedores.nome AS fornecedor_nome
+                FROM produtos
+                LEFT JOIN fornecedores ON fornecedores.id = produtos.fornecedor_id";
 
         $params = [];
 
         if ($categoria) {
-            $sql .= " WHERE p.categoria = ?";
+            $sql .= " WHERE produtos.categoria = ?";
             $params[] = $categoria;
         }
 
@@ -58,10 +58,10 @@ public function buscarCategorias()
 
 public function buscarPorId($id)
     {
-        $sql = "SELECT p.*, f.nome AS fornecedor_nome
-                FROM produtos p
-                LEFT JOIN fornecedores f ON f.id = p.fornecedor_id
-                WHERE p.id = ?";
+        $sql = "SELECT produtos.*, fornecedores.nome AS fornecedor_nome
+                FROM produtos 
+                LEFT JOIN fornecedores ON fornecedores.id = produtos.fornecedor_id
+                WHERE produtos.id = ?";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([$id]);
@@ -92,7 +92,19 @@ public function buscarPorId($id)
         return $stmt->execute([$nome, $descricao, $categoria, $preco, $img, $fornecedor_id, $id]);
     }
 
+ public function buscarPorTermo($termo)
+    {
+        $sql = "SELECT * FROM produtos
+                WHERE nome LIKE ?
+                   OR descricao LIKE ?
+                ORDER BY nome";
 
+        $stmt = $this->pdo->prepare($sql);
+        $like = '%' . $termo . '%';
+        $stmt->execute([$like, $like]);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
     public function excluir($id)
     {
         $sql = "DELETE FROM produtos WHERE id = ?";

@@ -149,9 +149,133 @@ aside a.ativo {
     background: #b91c1c;
 }
 
+/* Botão de backup das vendas */
+.btn-backup {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 26px;
+    padding: 13px 24px;
+    background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+    color: #fff;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(27, 94, 32, 0.3);
+    transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.btn-backup:hover {
+    background: linear-gradient(135deg, #388e3c 0%, #2e7d32 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(27, 94, 32, 0.4);
+}
+
+.btn-backup:active {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(27, 94, 32, 0.3);
+}
+
+.btn-backup i {
+    font-size: 17px;
+    transition: transform 0.25s;
+}
+
+.btn-backup:hover i {
+    transform: translateY(2px);
+}
+/* Busca */
+.busca-wrapper {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.busca-wrapper form {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+.busca-wrapper input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.busca-wrapper input:focus {
+    outline: none;
+    border-color: #2e7d32;
+}
+
+.btn-buscar {
+    background: #2563eb;
+    color: #fff;
+}
+
+.btn-buscar:hover {
+    background: #1d4ed8;
+}
+
+/* Tabela */
+.tabela-wrapper {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow-x: auto;
+}
+
+.acoes {
+    white-space: nowrap;
+}
+
+.acoes .btn {
+    padding: 8px 12px;
+}
+
+.btn-editar {
+    background: #2563eb;
+    color: #fff;
+}
+
+.btn-editar:hover {
+    background: #1d4ed8;
+}
+
+.btn-excluir {
+    background: #dc2626;
+    color: #fff;
+}
+
+.btn-excluir:hover {
+    background: #b91c1c;
+}
+
+
+
 /* Responsivo */
 @media (max-width: 700px) {
     .form-grid {
         grid-template-columns: 1fr;
+    }
+
+    .btn-backup {
+        width: 100%;
+        padding: 14px 24px;
+    }
+    .busca-wrapper form {
+        flex-direction: column;
     }
 }

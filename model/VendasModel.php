@@ -11,7 +11,7 @@ class VendasModel
     }
 
 
-   public function salvarVenda($pedido_id, $produto, $endereco)
+   public function cadastrar($pedido_id, $produto, $endereco)
 {
     $sql = "INSERT INTO vendas
     (produto_id, pedido_id, nome, quantidade, horario, endereco, total)
@@ -69,6 +69,19 @@ return $stmt->execute([
         return (float) $stmt->fetch(PDO::FETCH_ASSOC)['total'];
     }
 
+     public function buscarPorTermo($termo)
+    {
+        $sql = "SELECT * FROM vendas
+                WHERE nome LIKE ?
+                   OR endereco LIKE ?
+                ORDER BY nome";
+
+        $stmt = $this->pdo->prepare($sql);
+        $like = '%' . $termo . '%';
+        $stmt->execute([$like, $like]);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 
     // Últimos 10 pedidos
     public function ultimosPedidos($limite = 10)
@@ -107,10 +120,10 @@ return $stmt->execute([
 // Lista todas as vendas (compras) registradas
     public function listarVendas()
     {
-        $sql = "SELECT v.*, p.nome AS nome_produto
-                FROM vendas v
-                LEFT JOIN produtos p ON p.id = v.produto_id
-                ORDER BY v.horario DESC";
+        $sql = "SELECT vendas.*, produtos.nome AS nome_produto
+                FROM vendas 
+                LEFT JOIN produtos  ON produtos.id = vendas.produto_id
+                ORDER BY vendas.horario DESC";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute();

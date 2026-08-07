@@ -2,23 +2,22 @@
 
 require_once "../db/Database.php";
 
-header('Content-Type: text/csv; charset=utf-8');
-header('Content-Disposition: attachment; filename=backup_vendas.csv');
+header('Content-Type: text/txt; charset=utf-8');
+header('Content-Disposition: attachment; filename=backup_vendas.txt');
 
 
 $output = fopen('php://output', 'w');
 
 
-// Cabeçalho do arquivo
 fputcsv($output, [
     'ID',
     'Pedido',
     'Produto',
     'Quantidade',
-    'Horario',
-    'Endereco',
+    'Horário',
+    'Endereço',
     'Total'
-]);
+], '|');
 
 
 $sql = "SELECT 
@@ -38,18 +37,15 @@ $stmt->execute();
 
 
 while($venda = $stmt->fetch(PDO::FETCH_ASSOC)){
-
-    fputcsv($output, [
-
-        $venda['id'],
-        $venda['pedido_id'],
-        $venda['nome'],
-        $venda['quantidade'],
-        $venda['horario'],
-        $venda['endereco'],
-        $venda['total']
-
-    ]);
+fputcsv($output, [
+    $venda['id'],
+    $venda['pedido_id'],
+    $venda['nome'],
+    $venda['quantidade'],
+    $venda['horario'],
+    $venda['endereco'],
+    $venda['total']
+], '|');
 
 }
 

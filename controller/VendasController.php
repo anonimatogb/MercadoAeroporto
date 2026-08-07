@@ -26,7 +26,7 @@ class VendasController
 
         foreach($carrinho as $produto){
 
-            $vendasModel->salvarVenda(
+            $vendasModel->cadastrar(
                 $pedido_id,
                 $produto,
                 $endereco
@@ -88,5 +88,10 @@ public function dadosDashboard()
         return $vendasModel->excluirVenda($id);
     }
 
+    public function buscarPorTermo($termo)
+    {
+        $vendasModel = new VendasModel($this->pdo);
+        return $vendasModel->buscarPorTermo($termo);
+    }
 
 }
