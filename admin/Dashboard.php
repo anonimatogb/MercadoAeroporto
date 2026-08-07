@@ -59,19 +59,19 @@ $dados = $vendasController->dadosDashboard();
             <div class="card">
                 <i class="fa-solid fa-box"></i>
                 <h2><?php echo $dados['totalItens']; ?></h2>
-                <p>Itens vendidos</p>
+                <p>Itens vendidos do dia</p>
             </div>
 
             <div class="card">
                 <i class="fa-solid fa-cart-shopping"></i>
                 <h2><?php echo $dados['totalPedidos']; ?></h2>
-                <p>Total de pedidos</p>
+                <p>Total de pedidos do dia</p>
             </div>
 
             <div class="card">
                 <i class="fa-solid fa-dollar-sign"></i>
                 <h2>R$ <?php echo number_format($dados['faturamento'], 2, ',', '.'); ?></h2>
-                <p>Faturamento</p>
+                <p>Faturamento do dia</p>
             </div>
 
 </div>
