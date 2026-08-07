@@ -121,7 +121,7 @@ CREATE TABLE `vendas` (
   `quantidade` int(11) NOT NULL,
   `horario` datetime NOT NULL,
   `endereco` varchar(255) NOT NULL,
-  `total` int(11) NOT NULL
+  `total` decimal(10,2) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
 
 --
@@ -129,22 +129,16 @@ CREATE TABLE `vendas` (
 --
 
 INSERT INTO `vendas` (`id`, `produto_id`, `pedido_id`, `nome`, `quantidade`, `horario`, `endereco`, `total`) VALUES
-(1, 10, '66a1b2c3d4e5f6', 'Picanha Bovina 1kg', 2, '2026-08-07 08:15:00', 'Av. Santos Dumont, 1500 - Terminal 1', 180),
-(2, 4, '77a1b2c3d4e5f6', 'Pão Francês (un)', 12, '2026-08-07 09:02:00', 'Rua das Acácias, 123 - Centro', 10),
-(3, 17, '88a1b2c3d4e5f6', 'Arroz Tipo 1 5kg', 1, '2026-08-07 09:47:00', 'Av. Brigadeiro Faria Lima, 2000', 29),
-(4, 7, '99a1b2c3d4e5f6', 'Leite Integral 1L', 3, '2026-08-07 10:30:00', 'Rua do Aeroporto, 450 - Jardim Paulista', 17),
-(5, 13, '11b2c3d4e5f6a7', 'Refrigerante Cola 2L', 2, '2026-08-07 11:12:00', 'Rua dos Pinheiros, 87 - Vila Madalena', 20),
-(6, 1, '22b2c3d4e5f6a7', 'Maçã Gala 1kg', 2, '2026-08-06 14:20:00', 'Alameda Santos, 700 - Paraíso', 14),
-(7, 24, '33b2c3d4e5f6a7', 'Salmão Fresco 500g', 1, '2026-08-06 15:05:00', 'Rua Augusta, 2500 - Consolação', 65),
-(8, 21, '44b2c3d4e5f6a7', 'Café Torrado 500g', 2, '2026-08-06 16:40:00', 'Av. Paulista, 1000 - Bela Vista', 32),
-(9, 15, '55b2c3d4e5f6a7', 'Suco de Laranja 1L', 4, '2026-08-05 08:55:00', 'Rua Harmonia, 300 - Vila Madalena', 36),
-(10, 18, '66b2c3d4e5f6a7', 'Feijão Carioca 1kg', 3, '2026-08-05 13:30:00', 'Av. Rebouças, 1200 - Pinheiros', 24),
-(11, 5, '77b2c3d4e5f6a7', 'Pão Integral 500g', 2, '2026-08-04 07:45:00', 'Rua Oscar Freire, 900 - Jardins', 20),
-(12, 11, '88b2c3d4e5f6a7', 'Filé de Frango 1kg', 3, '2026-08-04 18:10:00', 'Rua Teodoro Sampaio, 1500 - Pinheiros', 66),
-(13, 22, '99b2c3d4e5f6a7', 'Chocolate ao Leite 90g', 5, '2026-08-03 10:25:00', 'Av. Europa, 350 - Jardim Europa', 33),
-(14, 28, '11c2d3e4f5a6b7', 'Batata Chips 100g', 4, '2026-08-02 16:00:00', 'Rua dos Três Irmãos, 77 - Tatuapé', 28),
-(15, 27, '6a75c9ac11ab7', 'Sabão em Pó 1kg', 2, '2026-08-07 14:03:56', 'Rua Francisco Benício, 109 - Jardim Panambi sim', 26);
-
+(1, 1, 'PED001', 'João Silva', 2, '2026-08-07 10:15:00', 'Rua A, 123', 13.98),
+(2, 4, 'PED002', 'Maria Oliveira', 5, '2026-08-07 11:30:00', 'Rua B, 456', 4.25),
+(3, 7, 'PED003', 'Carlos Souza', 3, '2026-08-07 12:45:00', 'Rua C, 789', 16.80),
+(4, 10, 'PED004', 'Ana Lima', 1, '2026-08-07 14:00:00', 'Rua D, 101', 89.90),
+(5, 13, 'PED005', 'Pedro Santos', 2, '2026-08-07 15:15:00', 'Rua E, 202', 19.98),
+(6, 16, 'PED006', 'Juliana Costa', 4, '2026-08-07 16:30:00', 'Rua F, 303', 19.96),
+(7, 19, 'PED007', 'Rafael Almeida', 3, '2026-08-07 17:45:00', 'Rua G, 404', 16.80),
+(8, 22, 'PED008', 'Fernanda Ribeiro', 5, '2026-08-07 18:00:00', 'Rua H, 505', 32.50),
+(9, 25, 'PED009', 'Lucas Martins', 2, '2026-08-07 19:15:00', 'Rua I, 606', 59.80),
+(10, 28, 'PED010', 'Camila Ferreira', 1, '2026-08-07 20:30:00', 'Rua J, 707', 6.99);[]
 --
 -- Índices para tabelas despejadas
 --
